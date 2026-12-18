@@ -32,7 +32,7 @@
 <button id="inst" type="button">Instalar o APP EOTM<span id="instx" aria-label="Fechar">✕</span></button>
 <script>
   // Endereço do App da Web do Apps Script (o que termina em /exec). Trocar aqui se a implantação mudar.
-  const APP_URL = '@@APP_URL@@';
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbyj3u0L9jln-fegd07WkxPmaDgt5_N2Bib86xLYjMNrBC1aTxYjgTociMffGCNQIO4_/exec';
   const f = document.getElementById('app'), capa = document.getElementById('capa');
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
     document.getElementById('msg').textContent = 'Falta configurar o endereço do Apps Script no index.html.';
