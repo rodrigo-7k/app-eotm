@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APP EOTM</title>
+<meta name="description" content="APP EOTM: Plano Tático, atividades, férias, ASOs, Auditoria, Ouvidoria e ISA.">
+<meta name="theme-color" content="#004165">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="APP EOTM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#004165;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f4f7f6;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #capa{position:fixed;inset:0;display:grid;place-items:center;background:#004165;color:#fff;font:15px "Segoe UI",Roboto,Arial,sans-serif;transition:opacity .35s;z-index:2}
+  #capa.fora{opacity:0;pointer-events:none}
+  #capa div{text-align:center}#capa img{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  #capa b{display:block;font-size:22px;letter-spacing:.3px;margin-bottom:6px}#capa small{opacity:.75}
+  #capa i{display:block;width:28px;height:28px;margin:18px auto 0;border:3px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  #inst{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;display:none;gap:8px;align-items:center;background:#008542;color:#fff;border:0;border-radius:24px;padding:10px 16px;font:600 14px "Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,60,40,.35);cursor:pointer}
+  #inst.ver{display:flex}#inst span{opacity:.8;margin-left:6px;font-weight:400}
+</style>
+</head>
+<body>
+<div id="capa"><div><img src="icones/icone-192.png" alt=""><b>APP EOTM</b><small id="msg">Abrindo…</small><i></i></div></div>
+<iframe id="app" title="APP EOTM" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+<button id="inst" type="button">Instalar o APP EOTM<span id="instx" aria-label="Fechar">✕</span></button>
+<script>
+  // Endereço do App da Web do Apps Script (o que termina em /exec). Trocar aqui se a implantação mudar.
+  const APP_URL = '@@APP_URL@@';
+  const f = document.getElementById('app'), capa = document.getElementById('capa');
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
+    document.getElementById('msg').textContent = 'Falta configurar o endereço do Apps Script no index.html.';
+    capa.querySelector('i').remove();
+  } else {
+    f.src = APP_URL;
+    f.addEventListener('load', () => setTimeout(() => capa.classList.add('fora'), 400));
+    setTimeout(() => capa.classList.add('fora'), 12000);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // botão "Instalar" (Chrome/Edge no computador e no Android)
+  let pedido = null; const bi = document.getElementById('inst');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; if (!localStorage.getItem('eotm_sem_instalar')) bi.classList.add('ver'); });
+  bi.addEventListener('click', async e => {
+    if (e.target.id === 'instx') { localStorage.setItem('eotm_sem_instalar', '1'); bi.classList.remove('ver'); return; }
+    if (!pedido) return; pedido.prompt(); await pedido.userChoice; pedido = null; bi.classList.remove('ver');
+  });
+  window.addEventListener('appinstalled', () => bi.classList.remove('ver'));
+</script>
+</body>
+</html>
